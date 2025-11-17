@@ -136,7 +136,7 @@ for drive in "${drives[@]}"; do
     $su mkdir -p "${mounts[i]}"
     entry="$drive ${mounts[i]} auto ro,user,noauto,unhide 0 0"
     if ! grep -q "$entry" /etc/fstab; then
-        echo "$entry" | $su tee /etc/fstab
+        echo "$entry" | $su tee -a /etc/fstab
     fi
 done
 # Mount what is in the fstab
